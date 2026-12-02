@@ -3,10 +3,20 @@ package com.example.seminar4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import java.io.Serializable;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+@Entity(tableName = "Operatie")
 public class Operatie implements Parcelable {
+
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+    @ColumnInfo(name="tip")
     String  tip;
+
     String nOpeartie;
     String nOperator;
 
@@ -14,6 +24,13 @@ public class Operatie implements Parcelable {
 
     Boolean completata;
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public Operatie(String tip, String nOpeartie, String nOperator, Float durataOre, Boolean completata) {
         this.tip = tip;

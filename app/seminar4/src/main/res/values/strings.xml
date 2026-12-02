@@ -30,4 +30,5 @@
     <string name="list_view">List View</string>
     <string name="lista_de_opera_ii">Lista de Operații</string>
     <string name="deschide_lista_img">Deschide lista img</string>
+    <string name="id_ul_de_selectat">id-ul de selectat</string>
 </resources>

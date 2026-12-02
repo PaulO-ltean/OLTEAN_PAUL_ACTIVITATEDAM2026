@@ -14,13 +14,19 @@ import android.widget.Switch;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 public class OperatieActivity extends AppCompatActivity {
-
+    private static OperatieDatabase database;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_operatie);
+        database = Room.databaseBuilder(
+                this,
+                OperatieDatabase.class,
+                "OperatieDatabase"
+        ).allowMainThreadQueries().build();
 
         EditText etOperator = findViewById(R.id.et_nume_operator);
         RadioGroup rgTip = findViewById(R.id.rg_tip);
@@ -87,11 +93,15 @@ public class OperatieActivity extends AppCompatActivity {
             }
 
             Operatie op = new Operatie(tip, nOpeartie, nOperator, durataOre, completata);
-
+            insertMethod(op);
             Intent intent = new Intent();
             intent.putExtra("operatie_rezultat", op);
             setResult(RESULT_OK, intent);
             finish();
         });
     }
+    public void insertMethod(Operatie operatie) {
+        database.operatieDao().insertOperatie(operatie);
+    }
+
 }

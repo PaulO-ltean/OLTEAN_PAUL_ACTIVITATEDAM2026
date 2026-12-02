@@ -2,6 +2,7 @@ package com.example.seminar4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -10,8 +11,10 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -19,11 +22,17 @@ public class MainActivity extends AppCompatActivity {
 
     private ArrayList<Operatie> listaOperatii = new ArrayList<>();
 
+    private static OperatieDatabase database;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        database = Room.databaseBuilder(
+                this,
+                OperatieDatabase.class,
+                "OperatieDatabase"
+        ).allowMainThreadQueries().build();
 
         tvRezultat = findViewById(R.id.tv_rezultat);
         Button btnDeschideFormular = findViewById(R.id.btn_deschide_formular);
@@ -62,6 +71,14 @@ public class MainActivity extends AppCompatActivity {
 
             }
         }
+    }
+    public void selectMethod(View view) {
+        List<Operatie> listaDBOperatii=database.operatieDao().getAllOperatii();
+        Toast.makeText(this, listaDBOperatii.toString(), Toast.LENGTH_SHORT).show();
+    }
+
+    public void insertMethod(Operatie operatie) {
+        database.operatieDao().insertOperatie(operatie);
     }
 
 }
